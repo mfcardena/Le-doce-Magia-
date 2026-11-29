@@ -190,27 +190,36 @@ function excluir(id){
  }
 }
 
+
 function atualizar(){
- 
- const validas=festas.filter(f=>f.status!=="Cancelada");
-
- el("total").textContent=festas.length;
-
- el("faturamento").textContent=dinheiro(
-  validas.reduce((s,f)=>s+Number(f.valor||0),0)
- );
-
- const feitas=festas.filter(f=>f.status==="Realizada");
-
- el("realizadas").textContent=feitas.length;
-
- el("recebido").textContent=dinheiro(
-  feitas.reduce((s,f)=>s+Number(f.valor||0),0)
- );
-
 
  const hoje=new Date();
  hoje.setHours(0,0,0,0);
+
+ const mesAtual=hoje.getMonth();
+ const anoAtual=hoje.getFullYear();
+
+ const validas=festas.filter(f=>f.status!=="Cancelada");
+
+ const recebidas=validas.filter(f=>f.status==="Realizada");
+
+ el("valorPagoFesta").textContent=recebidas.length
+  ?dinheiro(recebidas.reduce((s,f)=>s+Number(f.valor||0),0)/recebidas.length)
+  :dinheiro(0);
+
+ el("recebidoMes").textContent=dinheiro(
+  recebidas.filter(f=>{
+   const d=new Date(f.data+"T00:00:00");
+   return d.getMonth()===mesAtual&&d.getFullYear()===anoAtual;
+  }).reduce((s,f)=>s+Number(f.valor||0),0)
+ );
+
+ el("recebidoAno").textContent=dinheiro(
+  recebidas.filter(f=>
+   new Date(f.data+"T00:00:00").getFullYear()===anoAtual
+  ).reduce((s,f)=>s+Number(f.valor||0),0)
+ );
+
  const proximas=festas.filter(f=>{
   if(f.status!=="Agendada")return false;
   const d=new Date(f.data+"T00:00:00");
@@ -220,12 +229,16 @@ function atualizar(){
 
  el("avisos").innerHTML=proximas.length?proximas.map(f=>{
   const d=Math.round((new Date(f.data+"T00:00:00")-hoje)/86400000);
-  return `<div class="notice">🔔 <b>${d===0?"É HOJE!":d===1?"É AMANHÃ!":"Faltam "+d+" dias"}</b><br>${f.cliente} • ${formatarData(f.data)} às ${f.horario}</div>`;
+  return `<div class="notice">🔔 <b>${d===0?"É HOJE!":d===1?"É AMANHÃ!":"Faltam "+d+" dias"}</b><br>${seguro(f.cliente)} • ${formatarData(f.data)} às ${seguro(f.horario)}</div>`;
  }).join(""):'<div class="empty">Nenhuma festa nos próximos 7 dias.</div>';
 
  const busca=el("busca").value.toLowerCase();
  const filtro=el("filtro").value;
- const ordem=[...festas].filter(f=>(filtro==="Todas"||f.status===filtro)&&f.cliente.toLowerCase().includes(busca)).sort((a,b)=>a.data.localeCompare(b.data));
+
+ const ordem=[...festas].filter(f=>
+  (filtro==="Todas"||f.status===filtro)&&
+  f.cliente.toLowerCase().includes(busca)
+ ).sort((a,b)=>a.data.localeCompare(b.data));
 
  el("lista").innerHTML=ordem.length?ordem.map(f=>`
  <div class="event">
