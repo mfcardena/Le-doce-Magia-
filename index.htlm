@@ -4,231 +4,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8b9d5">
-<title>Lê Doces Magia</title>
-
+<meta name="theme-color" content="#f8dce8">
+<title>Lê Doce Magia - Agenda de Festas</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff7fb;color:#60334e;font-family:Arial}
-header{background:linear-gradient(135deg,#f8b9d5,#b9e8f5);text-align:center;padding:30px 15px;border-radius:0 0 25px 25px}
-.logo{font-size:28px;font-weight:bold;color:#8b365e}
-main{padding:18px}
-h2{color:#a34e78}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;border-radius:16px;padding:17px 12px;box-shadow:0 3px 12px #e9cbdc}
-.card small{color:#98758a}
-.valor{font-size:21px;font-weight:bold;margin-top:10px}
-button{border:0;border-radius:12px;padding:14px;background:#df82b0;color:white;font-weight:bold;font-size:15px;cursor:pointer}
-.botao{width:100%;margin:10px 0}
-input,select{width:100%;padding:13px;border:1px solid #e7bfd4;border-radius:10px;margin:7px 0 15px;background:white;color:#60334e}
-label{font-weight:bold}
-.evento{background:white;padding:15px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #ead4df}
-.escondido{display:none}
-.secundario{background:#b9a0c8}
-footer{text-align:center;padding:25px;color:#b17b99;font-size:13px}
+body{margin:0;background:#fff8fb;color:#493440;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#f5c6dc,#ffe5b8);padding:27px 18px;text-align:center}
+header h1{font-size:27px;margin:0 0 7px}
+header p{margin:0;font-size:14px}
+main{max-width:700px;margin:auto;padding:16px}
+h2{font-size:19px;margin:20px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:white;padding:15px;border-radius:14px;box-shadow:0 2px 9px #0000000c}
+.card small{color:#927b8a}
+.card strong{display:block;font-size:20px;margin-top:8px;color:#a34270}
+.panel{background:white;padding:16px;border-radius:15px;margin:15px 0;box-shadow:0 2px 9px #0000000c}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ead6e0;border-radius:9px;background:#fffafd;font-size:15px;color:#493440}
+textarea{min-height:65px;resize:vertical}
+button{border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer}
+.primary{background:#b84f80;color:white;width:100%;margin-top:15px}
+.secondary{background:#f8e3ed;color:#884064}
+.danger{background:#ffe1e1;color:#a52b2b}
+.event{background:white;padding:15px;border-radius:13px;margin:10px 0;border-left:4px solid #d77da5;box-shadow:0 2px 8px #0000000c}
+.event h3{margin:0 0 8px;font-size:17px}
+.event p{margin:6px 0;font-size:14px;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{font-size:12px}
+.notice{background:#fff0d8;padding:12px;border-radius:10px;margin:8px 0;font-size:14px}
+.empty{text-align:center;color:#947e8b;padding:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters select{flex:1;min-width:130px}
+footer{text-align:center;color:#a28d99;font-size:12px;padding:25px}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">🍭 Lê Doces Magia 🍿</div>
-<p>Transformando festas em momentos mágicos!</p>
+<h1>🍭 Lê Doce Magia</h1>
+<p>Agenda de Festas e Eventos 🎈</p>
 </header>
 
 <main>
-
-<section id="inicio">
-<h2>Meu painel ✨</h2>
-
+<h2>📊 Resumo financeiro</h2>
 <div class="cards">
-<div class="card">
-<small>Faturamento do mês</small>
-<div class="valor" id="mes">R$ 0,00</div>
+<div class="card"><small>Festas cadastradas</small><strong id="total">0</strong></div>
+<div class="card"><small>Faturamento previsto</small><strong id="faturamento">R$ 0,00</strong></div>
+<div class="card"><small>Festas realizadas</small><strong id="realizadas">0</strong></div>
+<div class="card"><small>Faturamento realizado</small><strong id="recebido">R$ 0,00</strong></div>
 </div>
 
-<div class="card">
-<small>Faturamento anual</small>
-<div class="valor" id="ano">R$ 0,00</div>
-</div>
+<h2>🔔 Próximas festas</h2>
+<div id="avisos"></div>
 
-<div class="card">
-<small>Festas agendadas</small>
-<div class="valor" id="agendadas">0</div>
-</div>
-
-<div class="card">
-<small>Festas realizadas</small>
-<div class="valor" id="realizadas">0</div>
-</div>
-</div>
-
-<button class="botao" onclick="mostrar('cadastro')">➕ Agendar nova festa</button>
-<button class="botao secundario" onclick="mostrar('lista')">📅 Ver agenda de festas</button>
-</section>
-
-<section id="cadastro" class="escondido">
-<h2>🍿 Nova festa</h2>
+<div class="panel">
+<h2 id="tituloForm">➕ Cadastrar festa</h2>
+<form id="form">
+<input type="hidden" id="editId">
 
 <label>Nome do cliente</label>
-<input id="cliente" placeholder="Nome do cliente">
+<input id="cliente" required placeholder="Nome completo">
 
-<label>Telefone</label>
-<input id="telefone" type="tel" placeholder="Telefone">
+<label>Telefone / WhatsApp</label>
+<input id="telefone" type="tel" placeholder="(15) 99999-9999">
 
 <label>Data da festa</label>
-<input id="data" type="date">
+<input id="data" type="date" required>
 
 <label>Horário</label>
-<input id="horario" type="time">
+<input id="horario" type="time" required>
 
-<label>Endereço</label>
-<input id="endereco" placeholder="Local da festa">
+<label>Endereço do evento</label>
+<input id="endereco" placeholder="Rua, número e cidade">
 
 <label>Serviço contratado</label>
 <select id="servico">
 <option>Algodão doce</option>
 <option>Pipoca</option>
 <option>Algodão doce e pipoca</option>
+<option>Outro serviço</option>
 </select>
 
-<label>Valor total da festa (R$)</label>
-<input id="valor" type="number" min="0" step="0.01" placeholder="Ex: 350">
+<label>Valor total (R$)</label>
+<input id="valor" type="number" min="0" step="0.01" placeholder="0,00">
 
-<button class="botao" onclick="salvar()">Salvar festa</button>
-<button class="botao secundario" onclick="mostrar('inicio')">Voltar</button>
-</section>
+<label>Status da festa</label>
+<select id="status">
+<option value="Agendada">Agendada</option>
+<option value="Realizada">Realizada</option>
+<option value="Cancelada">Cancelada</option>
+</select>
 
-<section id="lista" class="escondido">
+<label>Observações</label>
+<textarea id="obs" placeholder="Detalhes da contratação, pagamento etc."></textarea>
+
+<button class="primary" type="submit" id="salvar">SALVAR FESTA</button>
+<button class="secondary" type="button" id="cancelarEdicao" style="display:none;width:100%;margin-top:8px" onclick="limpar()">CANCELAR EDIÇÃO</button>
+</form>
+</div>
+
 <h2>📅 Minha agenda</h2>
-<div id="eventos"></div>
-<button class="botao secundario" onclick="mostrar('inicio')">Voltar ao painel</button>
-</section>
-
+<div class="filters">
+<select id="filtro">
+<option value="Todas">Todas as festas</option>
+<option value="Agendada">Agendadas</option>
+<option value="Realizada">Realizadas</option>
+<option value="Cancelada">Canceladas</option>
+</select>
+<input id="busca" placeholder="Buscar cliente...">
+</div>
+<div id="lista"></div>
 </main>
 
-<footer>
-Lê Doces Magia 💗<br>
-Agenda e Gestão de Festas
-</footer>
+<footer>Lê Doce Magia • Agenda de Festas</footer>
 
 <script>
-let festas = JSON.parse(localStorage.getItem("festas_le_doces") || "[]");
+const chave="leDoceMagiaAgenda";
+let festas=JSON.parse(localStorage.getItem(chave)||"[]");
 
-function mostrar(tela){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("escondido"));
-document.getElementById(tela).classList.remove("escondido");
-if(tela==="lista") atualizarLista();
+const el=id=>document.getElementById(id);
+const dinheiro=v=>(Number(v)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+function salvarDados(){
+ localStorage.setItem(chave,JSON.stringify(festas));
+ atualizar();
 }
 
-function salvar(){
-let cliente=document.getElementById("cliente").value.trim();
-let data=document.getElementById("data").value;
-let valor=Number(document.getElementById("valor").value);
-
-if(!cliente || !data || !valor || valor<=0){
-alert("Preencha o nome, a data e o valor da festa.");
-return;
+function limpar(){
+ el("form").reset();
+ el("editId").value="";
+ el("tituloForm").textContent="➕ Cadastrar festa";
+ el("salvar").textContent="SALVAR FESTA";
+ el("cancelarEdicao").style.display="none";
 }
 
-festas.push({
-id:Date.now(),
-cliente,
-telefone:document.getElementById("telefone").value,
-data,
-horario:document.getElementById("horario").value,
-endereco:document.getElementById("endereco").value,
-servico:document.getElementById("servico").value,
-valor,
-status:"Agendada"
+el("form").addEventListener("submit",function(e){
+ e.preventDefault();
+ const id=el("editId").value;
+ const festa={
+ id:id||String(Date.now()),
+ cliente:el("cliente").value.trim(),
+ telefone:el("telefone").value.trim(),
+ data:el("data").value,
+ horario:el("horario").value,
+ endereco:el("endereco").value.trim(),
+ servico:el("servico").value,
+ valor:Number(el("valor").value)||0,
+ status:el("status").value,
+ obs:el("obs").value.trim()
+ };
+ if(id){
+ festas=festas.map(f=>f.id===id?festa:f);
+ }else{
+ festas.push(festa);
+ }
+ salvarDados();
+ limpar();
+ alert("Festa salva com sucesso!");
 });
 
-localStorage.setItem("festas_le_doces",JSON.stringify(festas));
-alert("Festa agendada com sucesso! 💗");
-
-document.querySelectorAll("#cadastro input").forEach(i=>i.value="");
-mostrar("inicio");
-atualizarPainel();
+function editar(id){
+ const f=festas.find(x=>x.id===id);
+ if(!f)return;
+ ["cliente","telefone","data","horario","endereco","servico","valor","status","obs"].forEach(k=>el(k).value=f[k]??"");
+ el("editId").value=id;
+ el("tituloForm").textContent="✏️ Editar festa";
+ el("salvar").textContent="ATUALIZAR FESTA";
+ el("cancelarEdicao").style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function atualizarPainel(){
-let hoje=new Date();
-let mes=hoje.getMonth();
-let ano=hoje.getFullYear();
-
-let realizadas=festas.filter(f=>f.status==="Realizada");
-let totalMes=realizadas.filter(f=>{
-let d=new Date(f.data+"T12:00:00");
-return d.getMonth()===mes && d.getFullYear()===ano;
-}).reduce((s,f)=>s+f.valor,0);
-
-let totalAno=realizadas.filter(f=>
-Number(f.data.substring(0,4))===ano
-).reduce((s,f)=>s+f.valor,0);
-
-document.getElementById("mes").textContent=totalMes.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-document.getElementById("ano").textContent=totalAno.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-document.getElementById("agendadas").textContent=festas.filter(f=>f.status==="Agendada").length;
-document.getElementById("realizadas").textContent=realizadas.length;
+function excluir(id){
+ if(confirm("Deseja realmente excluir esta festa?")){
+ festas=festas.filter(f=>f.id!==id);
+ salvarDados();
+ }
 }
 
-function atualizarLista(){
-let area=document.getElementById("eventos");
-area.innerHTML="";
+function atualizar(){
+ const validas=festas.filter(f=>f.status!=="Cancelada");
+ el("total").textContent=festas.length;
+ el("faturamento").textContent=dinheiro(validas.reduce((s,f)=>s+f.valor,0));
+ const feitas=festas.filter(f=>f.status==="Realizada");
+ el("realizadas").textContent=feitas.length;
+ el("recebido").textContent=dinheiro(feitas.reduce((s,f)=>s+f.valor,0));
 
-let ordenadas=[...festas].sort((a,b)=>a.data.localeCompare(b.data));
+ const hoje=new Date();
+ hoje.setHours(0,0,0,0);
+ const proximas=festas.filter(f=>{
+  if(f.status!=="Agendada")return false;
+  const d=new Date(f.data+"T00:00:00");
+  const dias=Math.round((d-hoje)/86400000);
+  return dias>=0&&dias<=7;
+ }).sort((a,b)=>a.data.localeCompare(b.data));
 
-if(!ordenadas.length){
-area.innerHTML="<p>Nenhuma festa cadastrada.</p>";
-return;
+ el("avisos").innerHTML=proximas.length?proximas.map(f=>{
+  const d=Math.round((new Date(f.data+"T00:00:00")-hoje)/86400000);
+  return `<div class="notice">🔔 <b>${d===0?"É HOJE!":d===1?"É AMANHÃ!":"Faltam "+d+" dias"}</b><br>${f.cliente} • ${formatarData(f.data)} às ${f.horario}</div>`;
+ }).join(""):'<div class="empty">Nenhuma festa nos próximos 7 dias.</div>';
+
+ const busca=el("busca").value.toLowerCase();
+ const filtro=el("filtro").value;
+ const ordem=[...festas].filter(f=>(filtro==="Todas"||f.status===filtro)&&f.cliente.toLowerCase().includes(busca)).sort((a,b)=>a.data.localeCompare(b.data));
+
+ el("lista").innerHTML=ordem.length?ordem.map(f=>`
+ <div class="event">
+ <h3>🎉 ${seguro(f.cliente)}</h3>
+ <p>📅 ${formatarData(f.data)} às ${seguro(f.horario)}</p>
+ <p>📞 ${seguro(f.telefone||"Não informado")}</p>
+ <p>📍 ${seguro(f.endereco||"Não informado")}</p>
+ <p>🍿 ${seguro(f.servico)}</p>
+ <p>💰 ${dinheiro(f.valor)}</p>
+ <p>📌 Status: <b>${seguro(f.status)}</b></p>
+ ${f.obs?`<p>📝 ${seguro(f.obs)}</p>`:""}
+ <div class="actions">
+ <button class="secondary" onclick="editar('${f.id}')">EDITAR</button>
+ <button class="danger" onclick="excluir('${f.id}')">EXCLUIR</button>
+ </div>
+ </div>`).join(""):'<div class="empty">Nenhuma festa encontrada.</div>';
 }
 
-ordenadas.forEach(f=>{
-let d=f.data.split("-").reverse().join("/");
-let div=document.createElement("div");
-div.className="evento";
-
-let titulo=document.createElement("strong");
-titulo.textContent=f.cliente;
-
-let info=document.createElement("p");
-info.textContent=d+" às "+(f.horario||"Horário não informado")+" | "+f.servico;
-
-let preco=document.createElement("p");
-preco.textContent=Number(f.valor).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-
-let status=document.createElement("p");
-status.textContent="Status: "+f.status;
-
-div.append(titulo,info,preco,status);
-
-if(f.status==="Agendada"){
-let concluir=document.createElement("button");
-concluir.textContent="Marcar como realizada";
-concluir.onclick=()=>alterarStatus(f.id,"Realizada");
-div.appendChild(concluir);
-
-let cancelar=document.createElement("button");
-cancelar.textContent="Cancelar";
-cancelar.className="secundario";
-cancelar.style.marginLeft="6px";
-cancelar.onclick=()=>alterarStatus(f.id,"Cancelada");
-div.appendChild(cancelar);
+function formatarData(d){
+ if(!d)return "";
+ const [a,m,dia]=d.split("-");
+ return `${dia}/${m}/${a}`;
 }
 
-area.appendChild(div);
-});
+function seguro(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function alterarStatus(id,status){
-festas=festas.map(f=>f.id===id?{...f,status}:f);
-localStorage.setItem("festas_le_doces",JSON.stringify(festas));
-atualizarPainel();
-atualizarLista();
-}
-
-atualizarPainel();
+el("filtro").addEventListener("change",atualizar);
+el("busca").addEventListener("input",atualizar);
+atualizar();
 </script>
-
 </body>
 </html>
