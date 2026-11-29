@@ -149,6 +149,7 @@ function limpar(){
 
 el("form").addEventListener("submit",function(e){
  e.preventDefault();
+ alert("O botão SALVAR está funcionando!");
  const id=el("editId").value;
  const festa={
  id:id||String(Date.now()),
